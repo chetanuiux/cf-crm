@@ -27,7 +27,7 @@ function openNotification(
     navigate({ to: "/applications" });
     return;
   }
-  navigate({ to: "/leads", search: { page: 1, limit: DEFAULT_PAGE_SIZE, channel: "all", status: "new", q: "" } });
+  navigate({ to: "/leads", search: { page: 1, limit: DEFAULT_PAGE_SIZE, channel: "all", status: "all", q: "" } });
 }
 
 export function NotificationBell() {

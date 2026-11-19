@@ -152,7 +152,7 @@ function NotificationsPage() {
                     if (!n.read) markRead(n.id);
                     if (n.firm_id) navigateGlobal({ to: "/firms/$firmId", params: { firmId: n.firm_id } });
                     else if (n.platform_session_id) navigateGlobal({ to: "/applications" });
-                    else if (n.lead_id) navigateGlobal({ to: "/leads", search: { page: 1, limit: DEFAULT_PAGE_SIZE, channel: "all", status: "new", q: "" } });
+                    else if (n.lead_id) navigateGlobal({ to: "/leads", search: { page: 1, limit: DEFAULT_PAGE_SIZE, channel: "all", status: "all", q: "" } });
                   }}
                 >
                   {/* Unread dot */}

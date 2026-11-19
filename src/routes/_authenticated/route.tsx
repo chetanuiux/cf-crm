@@ -112,7 +112,7 @@ function AuthedLayout() {
             description: "Head to Leads to follow up.",
             action: {
               label: "View",
-              onClick: () => navigate({ to: "/leads", search: { page: 1, limit: DEFAULT_PAGE_SIZE, channel: "all", status: "new", q: "" } }),
+              onClick: () => navigate({ to: "/leads", search: { page: 1, limit: DEFAULT_PAGE_SIZE, channel: "all", status: "all", q: "" } }),
             },
           });
           qc.invalidateQueries({ queryKey: ["new-leads-count"] });

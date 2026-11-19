@@ -1,4 +1,4 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, stripSearchParams } from "@tanstack/react-router";
 import { keepPreviousData, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useEffect, useRef, useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
@@ -43,9 +43,12 @@ export const Route = createFileRoute("/_authenticated/leads")({
       ? (Number(raw.limit) as PageSize)
       : DEFAULT_PAGE_SIZE,
     channel: (raw.channel as string) || "all",
-    status: (raw.status as string) || "new",
+    // Default to every status so no leads are hidden on first load.
+    status: (raw.status as string) || "all",
     q: (raw.q as string) || "",
   }),
+  // Keep the default URL clean (/leads?page=1&limit=10) — "all"/empty values are implied.
+  search: { middlewares: [stripSearchParams({ channel: "all", status: "all", q: "" })] },
 });
 
 const CHANNELS = ["all", "website", "linkedin", "calendly", "callrail", "manual", "anonymous_client_flow"] as const;
